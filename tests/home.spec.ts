@@ -1,11 +1,14 @@
 import { test } from '../fixtures/test.fixture';
 
-test('Verify WebDriver Fundamentals section', async ({ homePage }) => {
+test.describe('Home Test', () => {
 
-    await homePage.goTo();
-    await homePage.verifyWebDriverFundamentalsSection();
+    test('Verify WebDriver Fundamentals section', async ({ homePage }) => {
+        await homePage.goTo();
+        await homePage.verifyWebDriverFundamentalsSection();
 
-    const webFormPage = await homePage.goToWebForm();
-    await webFormPage.isLoaded();
-    await webFormPage.waitTenSeconds();
+        const webFormPage = await homePage.goToWebForm();
+        await webFormPage.isLoaded();
+        await webFormPage.waitFiveSeconds();
+    });
+
 });

@@ -17,13 +17,13 @@ export default defineConfig({
         ['html', { outputFolder: 'reports/playwright-report', open: 'never' }]
     ],
     use: {
-        actionTimeout: 0,
         baseURL: Config.baseUrl,
         headless: !!process.env.CI,
+        viewport: { width: 1280, height: 720 },
+        actionTimeout: 0,
         trace: 'on-first-retry',
         screenshot: 'only-on-failure',
-        video: 'retain-on-failure',
-        viewport: { width: 1280, height: 720 }
+        video: 'retain-on-failure'
     },
     projects: [
         {

@@ -38,8 +38,8 @@ export class WebFormPage {
         await this.submitButton.click();
     }
 
-    async waitTenSeconds() {
-        await this.page.waitForTimeout(10_000);
+    async waitFiveSeconds() {
+        await this.page.waitForTimeout(5_000);
     }
 
     async completeForm(

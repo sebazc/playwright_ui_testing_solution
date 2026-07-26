@@ -11,25 +11,29 @@ import { LoginFormPage } from './chapter7/login-form.page';
 import { SlowLoginPage } from './chapter7/slow-login.page';
 
 export class HomePage {
-  readonly page: Page;
-  readonly pageUrl = 'https://bonigarcia.dev/selenium-webdriver-java/index.html';
+  private readonly page: Page;
+  private readonly mainHeading: Locator;
 
   // Chapter 3. WebDriver Fundamentals
-  readonly webFormLink: Locator;
-  readonly navigationLink: Locator;
-  readonly dropdownMenuLink: Locator;
-  readonly mouseOverLink: Locator;
-  readonly dragAndDropLink: Locator;
-  readonly drawInCanvasLink: Locator;
-  readonly loadingImagesLink: Locator;
-  readonly slowCalculatorLink: Locator;
+  private readonly webFormLink: Locator;
+  private readonly navigationLink: Locator;
+  private readonly dropdownMenuLink: Locator;
+  private readonly mouseOverLink: Locator;
+  private readonly dragAndDropLink: Locator;
+  private readonly drawInCanvasLink: Locator;
+  private readonly loadingImagesLink: Locator;
+  private readonly slowCalculatorLink: Locator;
 
   // Chapter 7. The Page Object Model (POM)
-  readonly loginFormLink: Locator;
-  readonly slowLoginLink: Locator;
+  private readonly loginFormLink: Locator;
+  private readonly slowLoginLink: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.mainHeading = page.getByRole('heading', {
+      level: 1,
+      name: 'Hands-On Selenium WebDriver with Java'
+    });
 
     // Chapter 3. WebDriver Fundamentals
     this.webFormLink = page.getByRole('link', { name: 'Web form' });
@@ -47,31 +51,12 @@ export class HomePage {
   }
 
   async goTo() {
-    await this.page.goto(this.pageUrl);
-  }
-
-  async verifyPageTitle() {
-    await expect(this.page).toHaveTitle(/Selenium WebDriver Java/i);
+    await this.page.goto('index.html');
   }
 
   async verifyPageLoaded() {
-    await expect(this.page.locator('h1')).toBeVisible();
+    await expect(this.mainHeading).toBeVisible();
   }
-
-  async getMainHeading() {
-    return await this.page.locator('h1').textContent();
-  }
-
-  async verifyPageContent() {
-    const content = await this.page.locator('body').textContent();
-    expect(content).toBeTruthy();
-  }
-
-  // async navigateToPage(sectionId: string) {
-  //   await this.page.locator(`a[href="#${sectionId}"]`).click();
-  //   await expect(this.page.locator(`#${sectionId}`)).toBeVisible();
-  // }
-
 
   async verifyWebDriverFundamentalsSection() {
     await expect(

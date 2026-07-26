@@ -8,7 +8,7 @@ test.describe('Web Form Test', () => {
         await homePage.verifyWebDriverFundamentalsSection();
         const webFormPage = await homePage.goToWebForm();
         await webFormPage.isLoaded();
-        await webFormPage.waitTenSeconds();
+        await webFormPage.waitFiveSeconds();
     });
 
 });
