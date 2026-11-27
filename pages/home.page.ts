@@ -11,6 +11,7 @@ import { LoginFormPage } from './chapter7/login-form.page';
 import { SlowLoginPage } from './chapter7/slow-login.page';
 
 export class HomePage {
+  // Home Page
   private readonly page: Page;
   private readonly mainHeading: Locator;
 
@@ -29,6 +30,7 @@ export class HomePage {
   private readonly slowLoginLink: Locator;
 
   constructor(page: Page) {
+    // Home Page
     this.page = page;
     this.mainHeading = page.getByRole('heading', {
       level: 1,
@@ -50,7 +52,7 @@ export class HomePage {
     this.slowLoginLink = page.getByRole('link', { name: 'Slow login' });
   }
 
-  async goTo() {
+  async goToPage() {
     await this.page.goto('index.html');
   }
 
@@ -58,6 +60,7 @@ export class HomePage {
     await expect(this.mainHeading).toBeVisible();
   }
 
+  // Chapter 3. WebDriver Fundamentals - Verify Presence
   async verifyWebDriverFundamentalsSection() {
     await expect(
       this.page.getByRole('heading', {
@@ -75,7 +78,7 @@ export class HomePage {
     await expect(this.slowCalculatorLink).toBeVisible();
   }
 
-  // Chapter 3. WebDriver Fundamentals
+  // Chapter 3. WebDriver Fundamentals - Actions
 
   async goToWebForm(): Promise<WebFormPage> {
     await this.webFormLink.click();
@@ -118,7 +121,7 @@ export class HomePage {
   }
 
 
-  // Chapter 7. The Page Object Model (POM)
+  // Chapter 7. The Page Object Model (POM) - Actions
 
   async goToLoginForm(): Promise<LoginFormPage> {
     await this.loginFormLink.click();
